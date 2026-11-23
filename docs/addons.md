@@ -40,8 +40,6 @@ This is pre-installed in 5.x
 
 [Data-Block Utilities](https://extensions.blender.org/add-ons/datablock-utils/) - Show users, merge duplicates, find similar, and more - Go to Properties ‣ Scene > **Similar & Duplicates** / **Data-Block Users**
 
-[Dimensions in Edit Mode](https://extensions.blender.org/add-ons/editmode-dimensions/) - Allows previewing and editing the dimensions of currently selected geometry in edit mode, just like in object mode - 🟡 *- NOTE: this will be native in 5.3*
-
 [EasyWeight](https://extensions.blender.org/add-ons/easyweight/) - improvements for weight painting - [Easy Weight Documentation](https://studio.blender.org/tools/addons/easy_weight)
 
 [Edit Mesh Tools](https://extensions.blender.org/add-ons/edit-mesh-tools/?utm_source=blender-4.2.1-lts) - [Edit Mesh Tools - Blender 4.1 Manual](https://docs.blender.org/manual/en/4.1//addons/mesh/edit_mesh_tools.html) - Mesh modeling toolkit. Several tools to aid modelling.
@@ -92,7 +90,7 @@ This is pre-installed in 5.x
 
 [Orbiter](https://extensions.blender.org/add-ons/orbiter/) - Select an object and press play to start orbiting around it
 
-[Orient and Origin to Selected](https://extensions.blender.org/add-ons/orient-and-origin-to-selected/) - Quickly manipulate the object origin. Edit Mode -> Mesh -> Snap menu > **Origin to Selected**. Edit Mode -> Transform Orientations > Local > **Orient to Selected**
+[Orient and Origin to Selected](https://extensions.blender.org/add-ons/orient-and-origin-to-selected/) - Quickly manipulate the object origin. Edit Mode -> Mesh -> Snap menu > **Origin to Selected**. Edit Mode -> Transform Orientations > Local > **Orient to Selected** - 🟠
 
 [POPOTI Align Helper](https://extensions.blender.org/add-ons/popoti-align-helper/) - More friendly alignment based on perspective
 
@@ -110,13 +108,13 @@ This is pre-installed in 5.x
 
 [ShapeKeySwapper](https://extensions.blender.org/add-ons/shape-key-swapper-extension/) - swap vertex positions between the 0 and 1 values of the active shape key with a single click
 
-[Show Object/Data Users in Viewport](https://extensions.blender.org/add-ons/show-object-data-users-in-viewport/) - Display the number of users for the selected object in the viewport, right next to its name - *BUG: text size is extremely small on a retina screen. Fix using Claude and drop a note to author with fix*
+[Show Object/Data Users in Viewport](https://extensions.blender.org/add-ons/show-object-data-users-in-viewport/) - Display the number of users for the selected object in the viewport, right next to its name - *BUG: text size is extremely small on a retina screen. Fix using Claude and drop a note to author with fix* - 🟠
 
 [Simple Renaming](https://extensions.blender.org/add-ons/simple-renaming-panel/) - To batch rename objects and data in Blender quickly - [Overview - Documentation](https://weisl.github.io/renaming_overview/)
 
 [Simplify Curves+](https://extensions.blender.org/add-ons/simplify-curves-plus/) - To simplify curves, both in the 3D viewport and also
 
-[Synchronize Workspaces](https://extensions.blender.org/add-ons/synchronize-workspaces) - Synchronize 3D views between workspaces
+[Synchronize Workspaces](https://extensions.blender.org/add-ons/synchronize-workspaces) - Synchronize 3D views between workspaces - 🟠
 
 [Tree Clipper](https://extensions.blender.org/add-ons/tree-clipper/) - exporting and importing Blender node trees as JSON- Here is a [REPOSITORY](https://tree-clipper.com/) with some samples (Use the dedicated TAB at N panel)
 
@@ -296,11 +294,13 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 [Sanctus Wood Works](https://sanctus.gumroad.com/l/ejemqb?layout=profile) - *USD 17* - Expansion for Sanctus library - **CAUTION**: Unzip the “Wood\_Works\_v1.0.2\_expansion.zip”, put “Wood\_Works\_v1.0.2\_expansion” folder **side by side with Sanctus-Library folder (not inside)** and add expansion from Preferences > Add-ons > Sanctus-Library > Expansions
 
-#### UVPackmaster
+#### UVPackmaster -  🟠
 
 [UVPackmaster 4 – GPU accelerated UV packing engine](https://uvpackmaster.com/) - Discount from USD 44 to *USD 38* - By Glukoz
 
-- Gumroad Downloads (for all, add-on and engine): [UVPackmaster 4 PRO for Blender](https://glukoz.gumroad.com/l/uvpackmaster)
+- Gumroad Store: [UVPackmaster 4 PRO for Blender](https://glukoz.gumroad.com/l/uvpackmaster) - Curiously enough, in the most recent store design I don't see any link to download UPDATES, only to BUY it (strange…)
+
+- Go to my [Gumroad Personal Library](https://gumroad.com/library) and search there for *packmaster*.
 
 - Documentation: [UVPackmaster Documentation - UVPACKMASTER 4](https://uvpackmaster.com/doc4/blender/latest/)
 
@@ -480,45 +480,13 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 ### My Add-ons
 
->Finally! All these add-ons are already unified on a single “Extension” kit and already shared with the community, but **this is a work in progress** and will evolve and grow, eventually. 
+My kits are finally available in the [Blender Resources](https://etereaestudios.com/resources/blender-resources/) section in my site.
 
-PHASES 1, 2 & 3 ARE DONE: clean, unify criteria, assign better placement, add better comments and all in English, update and unify header style for all tools. Check and modernize code, fine tune features.
+For the moment, it's 2 kits:
 
-   - asset_import_buttons.py
+- **Eterea Curves Toolkit** - To create, refine and operate on curves (Poly, Bezier and NURBS)
 
-   - batch_operate_attributes.py
-
-   - change_color_space.py
-
-   - change_selected_sds_levels.py
-
-   - change_selected_sds_uv_smooth.py
-
-   - copy_viewport_color.py
-
-   - create_weight_ramp.py
-
-   - custom_gn_color.py
-
-   - join_equalizing_bevels.py
-
-   - label_image_nodes.py
-
-   - remove_subdivision_modifiers.py
-
-   - reset_active_modifier.py
-
-   - round_values.py
-
-   - set_curve_radius_to_1.py
-
-   - toggle_lock_transform_channels.py
-
-   - transforms_deltas.py
-
----
-
-> **Interesting resource:** [lunadigital/blender-addon-template: An empty template for Blender add-ons](https://github.com/lunadigital/blender-addon-template) - A boilerplate template to help you organize your Blender add-on code. You can even install and enable the template as-is, even though it doesn't do anything
+- **Eterea Blender Tools** - Diverse tools packed as an unified kit.
 
 ### Only Downloaded
 
@@ -584,7 +552,9 @@ Custom Notes and Frame Tools - [Time Range Notes](https://www.youtube.com/watch?
 
 [Mesh Align Plus](https://extensions.blender.org/add-ons/mesh-mesh-align-plus/) - Move/align mesh parts+objects based on scene geometry/metrics - [mesh\_align\_plus Wiki](https://github.com/egtwobits/mesh_mesh_align_plus/wiki) - Gives an error…
 
-#### Unninstalled my own custom add-ons
+[Dimensions in Edit Mode](https://extensions.blender.org/add-ons/editmode-dimensions/) - Allows previewing and editing the dimensions of currently selected geometry in edit mode, just like in object mode - *This is native in 5.3*
+
+#### Unninstalled my own custom (old, individual) add-ons
 
 **etr\_merge\_separate\_group\_inputs** - Replaced by [Group input helper](https://extensions.blender.org/add-ons/group-input-helper/)
 

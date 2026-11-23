@@ -1,0 +1,421 @@
+/* ==========================================================================
+   ETEREA MONOKAI — Obsidian theme
+   --------------------------------------------------------------------------
+   Author : Cristóbal Vila (Eterea Estudios)
+   Origin : Replaces the CSS snippet "marktext-style-headings.css".
+            Colors come from Oh My Marktext / MkDocs Material "extra.css",
+            which is a Monokai Pro-inspired palette.
+
+   HOW OBSIDIAN THEMES WORK (read this first)
+   --------------------------------------------------------------------------
+   Obsidian ALWAYS loads its own built-in stylesheet (app.css, ~25,000 lines).
+   A theme does not replace it: this file is loaded AFTER app.css and only
+   overrides what it redefines. That is why this file is short — everything
+   not mentioned here simply falls back to Obsidian's default look.
+
+   Two consequences worth knowing when editing:
+     1. CSS VARIABLES (--something) must be declared on the SAME element
+        where app.css declares them (mostly `body`). Declaring them on
+        `:root` (the <html> element) looks right but does nothing, because
+        `body` re-declares them and wins for everything inside it.
+     2. Many rules below use `!important`. They are kept on purpose: some of
+        Obsidian's own rules are more specific than ours, and `!important`
+        guarantees ours win in all three view modes (Source, Live Preview,
+        Reading). Removing them may make a color silently stop working.
+
+   VIEW MODES — which selector targets which mode
+   --------------------------------------------------------------------------
+     .markdown-source-view.mod-cm6 .cm-…  -> editor (Source mode + Live Preview)
+     .markdown-preview-view …             -> Reading view
+     .markdown-rendered …                 -> Reading view + rendered blocks
+                                             (embeds, hover popovers, PDF export)
+
+   TABLE OF CONTENTS
+   --------------------------------------------------------------------------
+     1. Palette & sizes ........ ALL colors and heading sizes (edit here first)
+     2. Body text color
+     3. Backgrounds ............ note area and sidebars
+     4. Headings H1–H6 ......... size, weight and color
+     5. Heading "#" marks ...... the # symbols in the editor
+     6. Italics
+     7. Blockquotes
+     8. Inline code
+     9. Links .................. Reading / Source / Live Preview
+    10. PDF export (print) ..... keeps the dark look in exported PDFs
+   ========================================================================== */
+
+
+
+/* ==========================================================================
+   1. PALETTE & SIZES
+   --------------------------------------------------------------------------
+   Single source of truth. Every other section reads these variables, so to
+   change a color or a heading size you normally only need to edit this
+   block. The "--mt-" prefix (from MarkText) marks them as OUR variables;
+   Obsidian never uses these names, so declaring them on :root is fine.
+   ========================================================================== */
+:root {
+  /* --- Heading colors ----------------------------------------------- */
+  --mt-h1-color: #ED6C89;   /* pink/red */
+  --mt-h2-color: #F9DA78;   /* yellow   */
+  --mt-h3-color: #B4DB82;   /* green    */
+  --mt-h4-color: #91DAE6;   /* cyan     */
+  --mt-h5-color: #A99EEC;   /* purple   */
+  --mt-h6-color: #EE9D70;   /* orange   */
+
+  /* --- Heading sizes (relative to body text size) ------------------- */
+  --mt-h1-size: 1.9em;
+  --mt-h2-size: 1.6em;
+  --mt-h3-size: 1.35em;
+  --mt-h4-size: 1.15em;
+  --mt-h5-size: 1.05em;
+  --mt-h6-size: 1em;
+  --mt-heading-weight: 700;   /* bold, same for all six levels */
+
+  /* --- Text ---------------------------------------------------------- */
+  --mt-text-color: #B3B3B3;   /* regular body text (dimmed, not pure white) */
+  --mt-em-color: #F9DA78;     /* italics -> yellow, same as H2 */
+
+  /* --- Accent (blockquote bar, link hover) --------------------------- */
+  --mt-accent-color: #FC9867; /* orange */
+
+  /* --- Inline `code` ------------------------------------------------- */
+  --mt-code-fg: #fcebb6;      /* text: pale yellow */
+  --mt-code-bg: #221F22;      /* background: same dark as sidebars */
+
+  /* --- Links ---------------------------------------------------------
+     Only ONE color for links (visited = not visited, on purpose) and
+     ONE color for hover. Same two colors as the web CSS (extra.css).  */
+  --mt-link-color: #5CA8E8;                      /* blue */
+  --mt-link-hover-color: var(--mt-accent-color); /* orange on hover */
+
+  /* --- Backgrounds (Monokai Pro) ------------------------------------- */
+  --mt-bg-main: #2D2A2E;      /* note area (editor + Reading view) */
+  --mt-bg-side: #221F22;      /* sidebars, ribbon, tab bar */
+}
+
+
+
+/* ==========================================================================
+   2. BODY TEXT COLOR
+   --------------------------------------------------------------------------
+   Dims Obsidian's default near-white text to a softer grey.
+   Must be set on `body` (see note 1 in the header). `!important` is needed
+   because Obsidian's `.theme-dark` class, also on <body>, is more specific
+   than a plain `body` selector.
+   ========================================================================== */
+body {
+  --text-normal: var(--mt-text-color) !important;
+}
+
+
+
+/* ==========================================================================
+   3. BACKGROUNDS
+   --------------------------------------------------------------------------
+   The surfaces are painted directly (background-color on each pane) rather
+   than through Obsidian's --background-primary / --background-secondary
+   variables. This is deliberate: those variables are also used by modals,
+   menus, popovers, code blocks, etc., so changing them would recolor much
+   more of the interface. Painting only these panes gives exactly the
+   current look: Monokai greys for notes and sidebars, Obsidian's default
+   for everything else.
+   ========================================================================== */
+
+/* 3a. Main note area — editor and Reading view */
+body.app,
+.workspace,
+.workspace-tabs,
+.workspace-leaf-content,
+.markdown-source-view,
+.markdown-preview-view,
+.markdown-rendered,
+.cm-editor,
+.cm-scroller {
+  background-color: var(--mt-bg-main) !important;
+}
+
+/* 3b. Darker frame — left ribbon, tab header bar, left/right sidebars */
+.workspace-ribbon,
+.workspace-tab-header-container,
+.side-dock-ribbon,
+.mod-left-split .workspace-leaf-content,
+.mod-right-split .workspace-leaf-content,
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--mt-bg-side) !important;
+}
+
+
+
+/* ==========================================================================
+   4. HEADINGS H1–H6
+   --------------------------------------------------------------------------
+   Each block covers the three view modes at once:
+     .cm-header-N       -> heading line in the editor (Source / Live Preview)
+     .markdown-preview-view hN, .markdown-rendered hN -> Reading view
+   Colors and sizes come from section 1.
+   ========================================================================== */
+
+/* H1 — pink/red */
+.markdown-source-view.mod-cm6 .cm-header-1,
+.markdown-preview-view h1,
+.markdown-rendered h1 {
+  color: var(--mt-h1-color) !important;
+  font-size: var(--mt-h1-size) !important;
+  font-weight: var(--mt-heading-weight) !important;
+}
+
+/* H2 — yellow */
+.markdown-source-view.mod-cm6 .cm-header-2,
+.markdown-preview-view h2,
+.markdown-rendered h2 {
+  color: var(--mt-h2-color) !important;
+  font-size: var(--mt-h2-size) !important;
+  font-weight: var(--mt-heading-weight) !important;
+}
+
+/* H3 — green */
+.markdown-source-view.mod-cm6 .cm-header-3,
+.markdown-preview-view h3,
+.markdown-rendered h3 {
+  color: var(--mt-h3-color) !important;
+  font-size: var(--mt-h3-size) !important;
+  font-weight: var(--mt-heading-weight) !important;
+}
+
+/* H4 — cyan */
+.markdown-source-view.mod-cm6 .cm-header-4,
+.markdown-preview-view h4,
+.markdown-rendered h4 {
+  color: var(--mt-h4-color) !important;
+  font-size: var(--mt-h4-size) !important;
+  font-weight: var(--mt-heading-weight) !important;
+}
+
+/* H5 — purple */
+.markdown-source-view.mod-cm6 .cm-header-5,
+.markdown-preview-view h5,
+.markdown-rendered h5 {
+  color: var(--mt-h5-color) !important;
+  font-size: var(--mt-h5-size) !important;
+  font-weight: var(--mt-heading-weight) !important;
+}
+
+/* H6 — orange, slightly faded so it reads as the lowest level */
+.markdown-source-view.mod-cm6 .cm-header-6,
+.markdown-preview-view h6,
+.markdown-rendered h6 {
+  color: var(--mt-h6-color) !important;
+  font-size: var(--mt-h6-size) !important;
+  font-weight: var(--mt-heading-weight) !important;
+  opacity: 0.9;
+}
+
+
+
+/* ==========================================================================
+   5. HEADING "#" MARKS
+   --------------------------------------------------------------------------
+   The "#", "##", … symbols at the start of a heading line. Visible in
+   Source mode, and in Live Preview while the cursor is on that line.
+   Colored like their heading instead of Obsidian's muted grey.
+   ========================================================================== */
+.cm-formatting-header-1 { color: var(--mt-h1-color) !important; }
+.cm-formatting-header-2 { color: var(--mt-h2-color) !important; }
+.cm-formatting-header-3 { color: var(--mt-h3-color) !important; }
+.cm-formatting-header-4 { color: var(--mt-h4-color) !important; }
+.cm-formatting-header-5 { color: var(--mt-h5-color) !important; }
+.cm-formatting-header-6 { color: var(--mt-h6-color) !important; }
+
+
+
+/* ==========================================================================
+   6. ITALICS
+   --------------------------------------------------------------------------
+   *italic* / _italic_ text in yellow (Obsidian's default is purple-ish).
+     .cm-em -> editor ;  em -> Reading view
+   ========================================================================== */
+.markdown-source-view.mod-cm6 .cm-em,
+.markdown-preview-view em,
+.markdown-rendered em {
+  color: var(--mt-em-color) !important;
+}
+
+
+
+/* ==========================================================================
+   7. BLOCKQUOTES
+   --------------------------------------------------------------------------
+   "> quoted text": orange bar on the left plus a very faint light tint
+   (3% white) behind the text. Applies to Reading view.
+   - Bar width  -> the "3px" value
+   - Tint       -> the last number of rgba() (0.03 = 3%; 0 = no tint)
+   ========================================================================== */
+.markdown-preview-view blockquote,
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--mt-accent-color) !important;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+
+
+/* ==========================================================================
+   8. INLINE CODE
+   --------------------------------------------------------------------------
+   `inline code` only (single backticks). Fenced code blocks (```) are not
+   affected and keep Obsidian's default style.
+     .cm-inline-code -> editor ;  code -> Reading view
+   ========================================================================== */
+.markdown-source-view.mod-cm6 .cm-inline-code,
+.markdown-preview-view code,
+.markdown-rendered code {
+  color: var(--mt-code-fg) !important;
+  background-color: var(--mt-code-bg) !important;
+}
+
+
+
+/* ==========================================================================
+   9. LINKS
+   --------------------------------------------------------------------------
+   One color for every kind of link (internal [[wikilinks]], external URLs,
+   bare URLs), never underlined, orange on hover.
+
+   Class names used by Obsidian for links:
+     a.internal-link / a.external-link -> rendered <a> tags (Reading view,
+                                          and Live Preview off the cursor line)
+     .cm-hmd-internal-link             -> [[wikilink]] in the editor
+     .cm-link / .cm-url                -> [text](url) parts in the editor
+     .cm-hmd-barelink                  -> bare URLs typed in the editor
+     .cm-underline                     -> underline Live Preview adds to links
+
+   The links are set up in three steps because Live Preview turned out to
+   be stubborn (see 9b).
+   ========================================================================== */
+
+/* 9a. Reading view + Source mode + any plain link anywhere */
+.markdown-preview-view a,
+.markdown-rendered a,
+a.internal-link,
+a.external-link,
+.cm-link,
+.cm-hmd-internal-link,
+.cm-hmd-barelink,
+.cm-url {
+  color: var(--mt-link-color) !important;
+  text-decoration: none !important;
+}
+
+.markdown-preview-view a:hover,
+.markdown-rendered a:hover,
+a.internal-link:hover,
+a.external-link:hover,
+.cm-link:hover,
+.cm-hmd-internal-link:hover,
+.cm-hmd-barelink:hover,
+.cm-url:hover {
+  color: var(--mt-link-hover-color) !important;
+  text-decoration: none !important;
+}
+
+/* 9b. Live Preview — same rules repeated, prefixed with the editor pane
+       (.markdown-source-view.mod-cm6). The extra prefix makes them more
+       specific, so they beat Live Preview's own internal link rules.
+       Also removes the bottom border Live Preview may draw as underline. */
+.markdown-source-view.mod-cm6 .cm-link,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link,
+.markdown-source-view.mod-cm6 .cm-hmd-barelink,
+.markdown-source-view.mod-cm6 .cm-url,
+.markdown-source-view.mod-cm6 a.internal-link,
+.markdown-source-view.mod-cm6 a.external-link,
+.markdown-source-view.mod-cm6 .cm-underline {
+  color: var(--mt-link-color) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-link:hover,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover,
+.markdown-source-view.mod-cm6 .cm-hmd-barelink:hover,
+.markdown-source-view.mod-cm6 .cm-url:hover,
+.markdown-source-view.mod-cm6 a.internal-link:hover,
+.markdown-source-view.mod-cm6 a.external-link:hover {
+  color: var(--mt-link-hover-color) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+/* 9c. Link brackets — the "[", "]", "(", ")" and "[[ ]]" around a link,
+       visible in Source mode and in Live Preview on the cursor line.
+       Same color as the link instead of Obsidian's muted grey. */
+.cm-formatting-link,
+.cm-formatting-link-string {
+  color: var(--mt-link-color) !important;
+}
+
+
+
+/* ==========================================================================
+   10. PDF EXPORT (print)
+   --------------------------------------------------------------------------
+   Everything inside "@media print" only applies when a note is exported to
+   PDF / printed; it has no effect on screen.
+
+   Why it is needed: on export, Obsidian renders the note inside a `.print`
+   container and switches to its LIGHT-mode variables (near-black text).
+   Without this block, body text came out black on the dark background.
+   Headings did not have the problem because their colors are set directly.
+
+   NOTE: this keeps the DARK look in the PDF. If you ever want exported
+   PDFs to be light (white paper, dark text), this whole block is the one
+   to delete or change.
+   ========================================================================== */
+@media print {
+
+  /* 10a. Keep the dark background in the PDF (browsers drop background
+          colors when printing unless print-color-adjust is "exact"). */
+  html, body, .print, .print .markdown-preview-view, .print .markdown-rendered {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: var(--mt-bg-main) !important;
+  }
+
+  /* 10b. Body text color, re-declared on the same elements that Obsidian
+          switches to light mode during export. */
+  body, .print, .print .markdown-preview-view, .print .markdown-rendered {
+    --text-normal: var(--mt-text-color) !important;
+    --text-muted: var(--mt-text-color) !important;
+    color: var(--mt-text-color) !important;
+  }
+
+  /* 10c. Force the grey on regular text elements (paragraphs, lists,
+          tables, bold…). */
+  .print .markdown-rendered p,
+  .print .markdown-rendered li,
+  .print .markdown-rendered ul,
+  .print .markdown-rendered ol,
+  .print .markdown-rendered td,
+  .print .markdown-rendered th,
+  .print .markdown-rendered strong,
+  .print .markdown-rendered span,
+  .print .markdown-rendered div,
+  .print .markdown-rendered blockquote,
+  .print .task-list-item,
+  .print .list-bullet {
+    color: var(--mt-text-color) !important;
+  }
+
+  /* 10d. 10c is broad (it includes every span/div), so it would flatten
+          the special colors to grey. Re-apply them here. */
+  .print .markdown-rendered em { color: var(--mt-em-color) !important; }
+  .print .markdown-rendered a,
+  .print .markdown-rendered a span { color: var(--mt-link-color) !important; }
+  .print .markdown-rendered code { color: var(--mt-code-fg) !important; }
+  .print .markdown-rendered h1 { color: var(--mt-h1-color) !important; }
+  .print .markdown-rendered h2 { color: var(--mt-h2-color) !important; }
+  .print .markdown-rendered h3 { color: var(--mt-h3-color) !important; }
+  .print .markdown-rendered h4 { color: var(--mt-h4-color) !important; }
+  .print .markdown-rendered h5 { color: var(--mt-h5-color) !important; }
+  .print .markdown-rendered h6 { color: var(--mt-h6-color) !important; }
+}

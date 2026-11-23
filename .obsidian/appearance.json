@@ -1,7 +1,6 @@
 {
-  "enabledCssSnippets": [
-    "marktext-style-headings"
-  ],
-  "cssTheme": "",
-  "theme": "system"
+  "enabledCssSnippets": [],
+  "cssTheme": "Eterea Monokai",
+  "theme": "system",
+  "showRibbon": true
 }
