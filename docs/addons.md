@@ -8,7 +8,7 @@ Compiled and shared by [Cristóbal Vila](https://etereaestudios.com/resources/bl
  
 > The emoji 🟢 is a call *TO TEST* this add-on as soon as possible.
 
-> *TO DO:* Install Blender **5.2** on my Windows Computer and update all add-ons and keymaps
+> *TO DO:* Install Blender **5.3** on my Windows Computer and update all add-ons and keymaps
  
 ## INSTALLED
 
@@ -38,7 +38,7 @@ This is pre-installed in 5.x
 
 [Curve Tools](https://extensions.blender.org/add-ons/curve-tools) - [Curve Tools - Blender 4.1 Manual](https://docs.blender.org/manual/en/4.1//addons/add_curve/curve_tools.html) - Adds some functionality for bezier/nurbs curve/surface modeling
 
-[Data-Block Utilities](https://extensions.blender.org/add-ons/datablock-utils/) - Show users, merge duplicates, find similar, and more - Go to Properties ‣ Scene > **Similar & Duplicates** / **Data-Block Users**
+[Data-Block Utilities](https://extensions.blender.org/add-ons/datablock-utils/) - Show users, merge duplicates, find similar, and more - Go to Properties ‣ Scene > **Similar & Duplicates** / **Data-Block Users** - 🟠
 
 [EasyWeight](https://extensions.blender.org/add-ons/easyweight/) - improvements for weight painting - [Easy Weight Documentation](https://studio.blender.org/tools/addons/easy_weight)
 
@@ -108,7 +108,7 @@ This is pre-installed in 5.x
 
 [ShapeKeySwapper](https://extensions.blender.org/add-ons/shape-key-swapper-extension/) - swap vertex positions between the 0 and 1 values of the active shape key with a single click
 
-[Show Object/Data Users in Viewport](https://extensions.blender.org/add-ons/show-object-data-users-in-viewport/) - Display the number of users for the selected object in the viewport, right next to its name - *BUG: text size is extremely small on a retina screen. Fix using Claude and drop a note to author with fix* - 🟠
+[Show Object/Data Users in Viewport](https://extensions.blender.org/add-ons/show-object-data-users-in-viewport/) - Display the number of users for the selected object in the viewport, right next to its name - *FIXED BUG: text size was extremely small on a retina screen. I have droped a note to author with fix. Waiting for answer - Backup in 1P2D folder* - 🟠
 
 [Simple Renaming](https://extensions.blender.org/add-ons/simple-renaming-panel/) - To batch rename objects and data in Blender quickly - [Overview - Documentation](https://weisl.github.io/renaming_overview/)
 
@@ -320,11 +320,11 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 #### By Sergey Tyapkin
 
-[Zen UV](https://sergeytyapkin.gumroad.com/l/zenuv4) - *USD 34*
+[Zen UV](https://sergeytyapkin.gumroad.com/l/zenuv4) - *USD 34* - 🟠
 
 - **To update:** use the internal button, inside the Addon preferences.
 
-[Zen Sets](https://sergeytyapkin.gumroad.com/l/zensets?layout=profile) - *USD 14* discounted at USD 10.5
+[Zen Sets](https://sergeytyapkin.gumroad.com/l/zensets?layout=profile) - *USD 14* discounted at USD 10.5 - 🟠
 
 - **To update:** just install new Zen Sets version, the old one will be replaced automatically, the settings will maintain.
 
@@ -344,7 +344,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 [Annotate Plus - additional annotations tools](https://blendermarket.com/products/annotate-plus) - By Stefano Bianchini - *USD 2.63*
 
-[Quad Remesher](https://exoside.com/quadremesher/quadremesher-upgrade/) - By Exoside - *USD 30* > UPDATED “Indie Modo” > “Indie for all softwares”
+[Quad Remesher](https://exoside.com/quadremesher/quadremesher-upgrade/) - By Exoside - *USD 30* > UPDATED “Indie Modo” > “Indie for all softwares” - Updated to 1.4.3 on November 2026 to be fully Silicon compatible on Mac, generating a new License ([details](https://exoside.com/quadremesher/quadremesher-troubleshooting/#efaq-general-issue-on-macos)) - Update not needed on Windows, where 1.4.1 is the latest version.
 
 [Shaders Plus - Caustics, Thin Film, Dispersion for Cycles & Eevee (v4)](https://superhivemarket.com/products/shadersplus) - Smouse - Shaders Plus v4 + Modules Bundle = *USD 35* - [Shaders Plus Docs](https://docs-shadersplus.crd.co/#docsmenu) - Allows you to achieve Real Time Caustics, Dispersion, and physically accurate Thin Film Interference Effects!
 
@@ -353,7 +353,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 ### Custom Nodes
 #### Paid Custom Nodes
 
-[Higgsas Blender Geometry Nodes Groups Toolset Pack](https://higgsas.gumroad.com/l/wrusot) - *USD 10* - [Manual 0.1 documentation](https://higgsas-geo-nodes-manual.readthedocs.io/en/latest/) - (Higgsas) Geometry Nodes Groups Blender 3.3/4.4 - Tutorials, Tips and Tricks at [Blender Artists Community.](https://blenderartists.org/t/higgsas-geometry-nodes-groups-blender-3-3-4-4/1351737)
+[Higgsas Blender Geometry Nodes Groups Toolset Pack](https://higgsas.gumroad.com/l/wrusot) - *USD 10* - [Manual Documentation](https://higgsas-geo-nodes-manual.readthedocs.io/en/latest/) - (Higgsas) Geometry Nodes Groups Blender 3.3/4.4 - Tutorials, Tips and Tricks at [Blender Artists Community.](https://blenderartists.org/t/higgsas-geometry-nodes-groups-blender-3-3-4-4/1351737) - 🟠
 
 [Geometry Nodes Building Blocks Toolkit](https://shmueldisrl.gumroad.com/l/pxpdx?layout=profile) - *USD 10* - By Shmuel Israel - Functionality you wouldn't get with only the built-in nodes. They will cover most basic node types to create most average node structures one step above the default - 🟠
 
@@ -1025,6 +1025,8 @@ Especially interesting by Johny Gizmo:
 [Resample Mesh](https://superhivemarket.com/products/resample-mesh) - *USD 25* - Allows you to reshape geometry by interpolating ( to create smoother transitions or reduce polygon count ) selected points. It also includes operators for smoothing, mesh optimization, and connecting edge loops.
 
 [Roads generator](https://superhivemarket.com/products/pathix) - *USD 15* - Place a point, extend another from it, move them, and the road updates instantly - INTERESTING MORE TO STUDY THE INTERSECTIONS TECH
+
+[Selection Falloff](https://aaask.gumroad.com/l/nchqkk) - *USD 19* - Mesh editing operations controlled by configurable falloff fields. A very similar approach to the one available in the old Modo - [More info at ArtStation](https://www.artstation.com/artwork/rzzx1O) - 🟢 🟢 🟢
 
 [Serpens 3 - Visual Scripting Addon Creator](https://joshuaknauber.gumroad.com/l/serpens-b3d) - *USD 14.40* - a node-based scripting addon for blender. It allows you to create real, installable python addons without touching a single line of code.
 
