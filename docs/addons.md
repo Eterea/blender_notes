@@ -252,7 +252,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 2. **Delete** the kekit directory in your **Extensions** dir manually. (Find your path [HERE](https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html))
 3. **Do** extract the new zip-file manually. Completely replace the deleted dir. (Do **not** just overwrite!)
 
-#### Lens Sim
+#### Lens Sim - 🟠
 
 [Lens Sim](https://blendermarket.com/products/lens-sim/) - By Håvard Dalen - Discont from USD 40 to *USD 28* (BlackFriday Offer) - To simulate camera lenses based on real-world optical data
 
@@ -266,9 +266,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 - [3.0.0 Update Changelog - YouTube](https://www.youtube.com/watch?v=yoFTOaERRNI) - [Custom Camera - Blender Manual](https://docs.blender.org/manual/en/latest/render/cycles/osl/camera.html) - [Open Shading Language - Blender Manual](https://docs.blender.org/manual/en/latest/render/cycles/osl/index.html)
 
-- **NOTE**: 3.x version only works with Cycles (Mac/Win) and only **CPU** in Mac
-
-- **NOTE:** Lens Sim **3.2.0** gave an error closing BLENDER - **3.2.1** fixed issue - **Looking for 4.0, with LENS FLARES**
+- **NOTE**: Lens Sim only works when rendering with NVIDIA OptiX GPU's or CPU in Cycles.
 
 #### By Quackers - Paid
 

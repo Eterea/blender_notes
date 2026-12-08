@@ -96,6 +96,8 @@ Note that tools that only work in Edit mode only appear when we are in Edit mode
 - **Custom Properties** — To reset object custom properties to default value - Depends on add-on “[Reset Custom Properties](https://extensions.blender.org/add-ons/bl-reset-custom-properties/)”
 - **Parent to Empty** — Menu Object > Parent > Parent to Empty (Blender Bob add-on, modified to add active object Rotation)
 - **Viewport Vis** — Modifiers > Viewport Vis (Show/Hide Modifiers in the active objects) - Depends on add-on [“Modifier Tools” ](https://extensions.blender.org/add-ons/modifier-tools)
+- **Lock all Transforms Channels for Selected** - From my Eterea Blender Tools add-on - 🔴
+- **Unlock all Transforms Channels for Selected** - From my Eterea Blender Tools add-on - 🔴
 
 ### Edit mode (mesh)
 
@@ -699,6 +701,8 @@ Next keymaps works always WHILE the mouse is over the Outliner:
 - Open this and all child data-blocks — **Shift-Right**
 - Close the data-block — **Left**
 - Close this and all child data-blocks — **Shift-Left**
+- Add Collection at Bottom — **C**
+- Add Nested Collection inside Selected One — **Shift-C**
 ---
 - Link/Transfer Data — **Cmd-L* 
 
