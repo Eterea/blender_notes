@@ -3323,8 +3323,8 @@ Fresnel effect or facing ratio is: a value that changes depending on the angle b
 
 2. Connect its Fac output → to drive a Mix Shader or ColorRamp.
 	- With Mix Shader: mix between two shaders (e.g. Glossy vs Diffuse), so the edges are more reflective.
-
 	- With ColorRamp: map the 0–1 range into colors (e.g. black = red, white = green).
+
 3. The IOR value controls how sharp the transition is (higher = more narrow rim).
 
 In ColorRamp: left = red, right = green.
@@ -3337,13 +3337,12 @@ This one is often more controllable:
 
 2. Use its Facing output (this is basically “how much the surface faces the camera”).
 	- Facing = 1 for surfaces perpendicular to the camera (front),
-
 	- Facing = 0 near grazing angles (edges).
-3. Plug Facing into a ColorRamp to remap or invert.
+
+3. Plug Facing into a ColorRamp or a Float Curve to remap or invert.
 
 4. Use this output to:
 	- Blend shaders (like Diffuse vs Glossy).
-
 	- Drive color (red at facing = 1, green at facing = 0).
 
 If it’s inverted, just flip the ColorRamp handles.
