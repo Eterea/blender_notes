@@ -387,98 +387,93 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 [Parallax Strands](https://mrrolord.gumroad.com/l/parallaxstrand) - Parallax strand shader that helps simulating a dense patch of grass or fur on any surface without the need of any additional geometry *[ Downloaded only ]*
 [geoNodesAO for Blender [FREE]](https://spaghetmenot.gumroad.com/l/geonodesao?layout=profile) - Ray-traced Ambient Occlusion Directly on Geometry. Fully procedural, no need to bake texturesDownloaded - *[ To install properly ]*
 
-#### My Custom Nodes Directory
+#### Custom Nodes
 
 > **My collection of custom nodes, by others and by myself.** This is growing fast. Here is my main Nodes directory folder names, located at: `/Users/cristobal/Library/Application Support/Blender/VERSION/nodes/`
 
-**Shmuel**
+##### Third Part Custom Nodes
 
-- GN_library
+###### Ashlee - A3D Procgen Toolkit
 
-**ShadersMisc**
-
-- Noise Pack - Simon Thommes
-
-- Noise Pack - Nacreous
-
-- Edge Masks - Alaa Eldien
-
-**Quackers**
-
-- Sphere_to_UVs_to_Sphere
-
-- (4.5) Weighted Instance on Points
-
-- (4.5) Bit Mask Utils
-
-- (4.3) Set Instance Origin (For-Each Zone)
-
-- (4.2) Transform & Matrix Utils
-
-- (4.2) Spline Utils
-
-- (4.2) Grouped Statistics
-
-- (4.2) Group ID Utils
-
-- (4.2) GN Inverted Hull Lineart
-
-- (4.2) Extra Input Nodes
-
-- (4.1) Swizzle Nodes
-
-- (4.1) Split to Instances (Custom Origins)
-
-- (4.1) Grouped Geometry Operations
-
-- (4.1) Built-in Nodes with Menu Sockets
-
-- (4.0) Expand Selection
-
-- (4.0) Curve to Mesh UVs
-
-**PatternMaker**
-- PatternMakerVer_3.0
-  **Misc**
-- Procedural_Screw
-- IL_ObjectArray_005
-- Easy Photorealism node
-- Asset Geometry Node String Selection - Drumfish
-
-**Higgsas**
-
-- Blender 5.0 Higgsas Geo Node Groups v13
- 
-**Eterea**
-
-- etr_scene_utils
-- etr_nodes
-- etr_mesh_organic
-- etr_mesh_mech
-
-- etr_curve_primitives
-
-**CelestialMaze**
-
-- CelestialMaze
- 
-**CartesianCaramel**
-
-- Geometry Node Assets 4.1 v3
- 
-**Blespace**
-
-- GN Modifiers v1.1
-
-**BFA**
+###### BFA - Blender for Artists - 🟢 - To do: Install newer version
 
 - G_Primitives
 - G_Normals_01
 - G_Nodgroups_Library_01
 
+###### Blespace - GN Modifiers v1.1
+
+###### CartesianCaramel - Geometry Node Assets 4.1 v3
+
+###### CelestialMaze
+
+###### Eterea - See details below
+
+###### Higgsas -  Blender 5.3 Higgsas Geo Node Groups v16
+
+###### Misc
+
+- Asset Geometry Node String Selection - Drumfish
+- Easy Photorealism node
+- IL_ObjectArray_005
+- Procedural_Screw
+
+###### PatternMaker - Ver 3.0
+
+###### Quackers
+
+- Sphere_to_UVs_to_Sphere
+- (4.5) Weighted Instance on Points
+- (4.5) Bit Mask Utils
+- (4.3) Set Instance Origin (For-Each Zone)
+- (4.2) Transform & Matrix Utils
+- (4.2) Spline Utils
+- (4.2) Grouped Statistics
+- (4.2) Group ID Utils
+- (4.2) GN Inverted Hull Lineart
+- (4.2) Extra Input Nodes
+- (4.1) Swizzle Nodes
+- (4.1) Split to Instances (Custom Origins)
+- (4.1) Grouped Geometry Operations
+- (4.1) Built-in Nodes with Menu Sockets
+- (4.0) Expand Selection
+- (4.0) Curve to Mesh UVs
+
+###### ShadersMisc
+
+- Noise Pack - Simon Thommes
+- Noise Pack - Nacreous
+- Edge Masks - Alaa Eldien
+
+###### Shmuel - GN_library
+
+##### **Eterea** - My custom nodes
+
+- etr_curve_primitives
+- etr_mesh_mech
+- etr_mesh_organic
+- etr_nodes
+- etr_scene_utils
+
+###### TO DO - 🟢 
+
+- Delete or cleanup the *ETR S Switchers* for Shading Nodes. Now Blender has this by default. Caution: do not delete some special one!
+
+- Redo the *ETR S Shapes* for Shading Nodes to be more “Blender Style” and less “Designer Style”. And, in general, all Shading Nodes.
+
+- Redo my *ETR Super Sweep* to simplify and modernize. And maybe split into various simpler nodes, sharing common Node Groups.
+
+- Revise and make more robust my *Thickness* nodes.
+
+- Create *custom icons* for all.
+
+- Revise all to avoid `Lists` and using `Singles`.
+
+- *Share at Gumroad?*
+
 ### My Add-ons
 
-My kits are finally available in the [Blender Resources](https://etereaestudios.com/resources/blender-resources/) section in my site.
+My kits are finally available in the [Blender Resources](https://etereaestudios.com/resources/blender-resources/) section in my site, to download from Gumroad.
 
 For the moment, it's 2 kits:
 
