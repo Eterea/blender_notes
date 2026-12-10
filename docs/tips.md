@@ -3392,11 +3392,11 @@ Layer Weight (Facing) = more artistic control (linear gradient with a Blend slid
 
 ### Material variations using Instances
 
-**Tips by ChatGPT**
+[Control the Material of Instances in Blender Geometry Nodes](https://www.youtube.com/watch?v=v52W39yvkjs) - Great tutorial by Kimmo.
+
+#### Two methods - Tips by ChatGPT
 
 To introduce random color (or any other channel) variation for each instance using same material:
-
-#### Two methods:
 
 ##### In Shader Nodes you can use:
 

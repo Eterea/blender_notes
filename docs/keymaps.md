@@ -829,6 +829,7 @@ Preferences > Keymap > Search for all “Hide Other Collections” > Disable All
 - Add Constraint with Target — **Ctrl-Shift-C** (first select Target, then select bone to be constrained, then this shortcut)
 
 ## ANIMATION / TIMELINE
+
 - Toggle Time-Dope/Graph — **Ctrl-Tab**
   - Toggle Time/Dope
 
@@ -850,20 +851,16 @@ Preferences > Keymap > Search for all “Hide Other Collections” > Disable All
 - Bind Camera to a Marker — **Cmd/Ctrl-B** (select camera at Outline, call operator over Timeline) - NOTE: use DOPE SHEET EDITOR or TIMELINE, not Graph Editor. This can be done “from scratch”. No need to create first the marker. This keymap does all.
 
 - Create Marker — **M**
-
 - Duplicate Marker — **Shift-D**
-
 - Select All Markers — **A**
-
 - Select None Markers — **Alt-A**
-
 - Select Invert Markers — **Cmd/Ctrl-I**
-
 - Box Select Markers — **B**
-
 - Rename Selected Marker — **F2**
 
+There is an option to **Lock Markers** (Menu Marker) and also to **Hide** them (Menu View)
 ## RENDER
+
 - Render Image — **F12**
 - Render Animation — **Cmd-F12**
 - Set Render Region — **Cmd-B** (create a frame in Object Mode)
@@ -884,6 +881,7 @@ Preferences > Keymap > Search for all “Hide Other Collections” > Disable All
 - Erase — **Ctrl** and draw
 
 ## SEQUENCER - VSE
+
 - Add Marker — **M** (to the entire Timeline, not possible to the Strip only)
 - Split — **K**
 - Slide — **S**
