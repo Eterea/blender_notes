@@ -12,6 +12,10 @@ Compiled and shared by [Cristóbal Vila](https://etereaestudios.com/resources/bl
  
 ## INSTALLED
 
+### Waiting for approval - 🟡 🟡 🟡
+
+[Review: UV Conform to Box — Blender Extensions](https://extensions.blender.org/approval-queue/uv-conform-to-box/)
+
 ### Preinstalled
 
 This is pre-installed in 5.x
@@ -803,6 +807,8 @@ Especially interesting by Johny Gizmo:
 
 [MP\_Comp | Blender Compositor Presets](https://moportfolio.gumroad.com/l/mp_comp) - A collection of over 40 unique **effects for Blender Compositor** - [Documentation](https://moportfolio.de/en/mp_comp-documentation/) - [I've created over 40 effects for Blender Compositor](https://www.youtube.com/watch?v=mn25YS1Y5rM)
 
+[NeDO - Blender: Fast, penetration-free neural cloth & soft-body simulator for Blender 4.2-5.2+ LTS powered by NeDO (Neural Deformable Optimizer) · GitHub](https://github.com/Ni-zav/nedo-blender) - This repository is an independent, community-built Blender add-on/extension integrating **Neural Deformable Optimizer (NeDO)** - **Not** officially affiliated with, endorsed by, or maintained by NVIDIA, Dalian University of Technology, or the original NeDO authors.
+
 [NijiGPen: Grease Pencil Add-on](https://chsh2.gumroad.com/l/nijigp) - Brings new features to Grease Pencil: Boolean, Offset/inset, Converting 2D shapes into meshes, Data exchange with other painting/designing software
 
 [NodeBooster: This is a collection of scripts that will add an extra node for blender](https://github.com/DB3D/NodeBooster) - **WIP** - [More info at Blender Artists Community](https://blenderartists.org/t/nodebooster-extra-nodes-and-functionalities-for-nodeeditors/1580883)
@@ -1066,6 +1072,8 @@ Especially interesting by Johny Gizmo:
 #### Collections
 
 [Erindale Toolkit - Advanced Geometry Nodes Groups (UPDATED FOR FIELDS) - Blender Market](https://blendermarket.com/products/erintools) *USD 17* - Seems good
+
+[Blueish0930 - Assets: Various useful node assets for Blender · GitHub](https://github.com/blueish0930/Assets) - *FREE* - Lots of useful Geometry, Shader and Compositing nodes. And more!!!
 
 [Geonodes Modifiers Mograph - IL](https://ilyassel.gumroad.com/l/GNMograph) - *USD 17* - Seems good
 

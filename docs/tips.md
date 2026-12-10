@@ -2993,7 +2993,7 @@ This adds bump detail on top of the normal, blending them properly.
 
 Caution: Overdoing this can cause lighting artifacts, shadow oddities, or overemphasized relief.
 
-### Combining bevel and bump/normal maps in blender
+### Combining bevel and Bump / Normal maps in Blender
 
 When working on the shading of mechanical parts such as gears, it is often desirable to combine multiple sources of normal perturbation:
 
@@ -3038,6 +3038,43 @@ For more complex materials, several normal-modifying nodes can be chained togeth
 >Bevel → Bump (large scratches) → Bump (micro-scratches) → Normal Map → Principled BSDF
 
 Each node receives the output normal of the previous node and adds its own perturbation.
+
+### Normal Maps: OpenGL vs DirectX (Substance → Blender Cycles)
+
+#### TL;DR
+*Use **OpenGL (Y+)** everywhere. Blender expects it.*
+
+#### Background
+- OpenGL and DirectX differ only in the **green channel**: OpenGL is Y+ (green up), DirectX is Y− (green inverted).
+- It is a data convention, **not** a graphics API. It is unrelated to Metal, macOS or Cycles' render backend.
+- The Blender **Normal Map** node has **no** OpenGL/DirectX switch. It always assumes OpenGL (Y+).
+- A DirectX map in Blender gives inverted relief: bumps look like dents and vice versa.
+
+#### Workflow
+
+##### Substance Designer
+1. Set the normal format to **OpenGL** in the graph (Normal / Normal Combine nodes) and in the export settings.
+2. Export the normal map as an 8-bit or 16-bit PNG/TIFF.
+
+##### Substance Painter
+1. Set **Normal Map Format = OpenGL** in the project settings (the default may be DirectX, so check it).
+2. Set the same format in the export preset/template, so the exported file matches.
+
+##### Blender
+1. Load the image and set its color space to **Non-Color**.
+2. Connect it as: `Image Texture → Normal Map (Tangent Space) → Principled BSDF > Normal`.
+
+#### Fixing a DirectX map
+Invert the green channel before the Normal Map node:
+
+`Image Texture → Separate Color → Invert (G only) → Combine Color → Normal Map`
+
+Alternatively, use an **RGB Curves** node and invert only the G curve.
+
+#### Rule of thumb
+- Target Blender, Cycles, Eevee, Maya or Houdini: **OpenGL**.
+- Target Unreal or DirectX-based engines: **DirectX**.
+- Mixed pipeline: export both from Substance and keep them clearly named (`_normal_gl`, `_normal_dx`).
 
 ### Different materials to front and back
 
