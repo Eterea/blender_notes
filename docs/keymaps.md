@@ -697,6 +697,7 @@ Next keymaps works always WHILE the mouse is over the Outliner:
 - Select the previous element in the list — **Up**
 - Select the next element without deselecting — **Shift-Down**
 - Select the previous element without deselecting — **Shift-Up**
+- Select Hierarchy — *Alt-Bottom Arrow*
 - Open the data-block to view children — **Right**
 - Open this and all child data-blocks — **Shift-Right**
 - Close the data-block — **Left**
@@ -844,6 +845,8 @@ Preferences > Keymap > Search for all “Hide Other Collections” > Disable All
 - Mark IN — **Ctrl-Home**
 - Mark OUT — **Ctrl-End**
 - 2D Cursor Placement — **Shift-RMB**
+- Jump to Previous Marker — *Alt-Left Arrow* (in Timeline > Marker Menu)
+- Jump to Next Marker — *Alt-Right Arrow* (in Timeline > Marker Menu)
 ### Markers
 
 [Markers](https://docs.blender.org/manual/en/latest/animation/markers.html) — NOTE: Use next keymaps while mouse over markers area
