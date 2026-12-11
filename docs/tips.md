@@ -3435,23 +3435,16 @@ In Blender, if you do NOT manually connect a Texture Coordinate node or a UVMap 
 ##### Noise Texture node (or any procedural texture):
 
 - If you don't connect any coordinates, Blender defaults to using **Generated** coordinates.
-
 - These coordinates are automatic and based on the bounding box of the object.
-
 - They are suitable for procedural shaders because they don't need UV unwrapping.
-
 - They work well on objects without defined UVs.
-
 - Common example: If you add a sphere and apply a Noise Texture without coordinates, you'll see the texture projects correctly because it uses Generated
 
 ##### Image Texture node (image-based texture):
 
 - If you don't connect any coordinates, Blender tries to use the object's UV coordinates (typically named in Blender **UVMap**)
-
 - Specifically, it tries to use the first available UV layer of the object.
-
 - If the object has no UVs, the texture may not display correctly (it might appear black, distorted, or random).
-
 - This is because an image needs specific mapping to know how to "wrap" onto the geometry.
 
 ### Noise on Instances with Global Coordinates
@@ -3480,22 +3473,113 @@ This was applied on my scene with the Grapes for [Brocard animation](https://ete
 ##### Coincident surfaces (glass and liquid touching)
 
 - Problem: coplanar faces with opposite normals cause artifacts.
-
 - Cycles can’t decide which material to prioritize → leads to noise, black spots, or discontinuities.
 
 ##### Liquid slightly overlaps into the glass
 
 - The liquid mesh penetrates into the glass thickness.
-
 - Avoids coplanar issue, but not physically correct → creates double refraction and wrong thickness perception.
 
 ##### Liquid slightly smaller, leaving a tiny gap (recommended)
 
 - Create a minimal air gap (e.g. ~0.001 m).
-
 - Cycles sees clear material transitions: air → glass → air → liquid.
-
 - Physically accurate and free of artifacts.
+
+### Emissive Object + Glow (Bloom) with the Compositor
+
+Recipe for making an object (e.g. the Sun in an orrery) emit light and get a glow halo around it. The glow can be tweaked interactively in the viewport while scrubbing the timeline.
+
+#### 1. Emissive material (like a visible "sun")
+
+- Create a material with an **Emission** shader and set **Color** and **Strength**.
+- Keep **Color Management > View Transform** on **AgX** (the default). It lets you push Strength high (e.g. 20–50) without the object clipping to flat white.
+- A high Strength matters: the Glare node only affects pixels above its **Threshold** (≈ 1.0).
+
+##### Extra realism (optional)
+
+- **Real light inside:** put a **Point Light** at the center of the sphere, with its *Radius* equal to or slightly smaller than the sphere's. It's cleaner and less noisy than relying only on the emissive mesh to light the scene.
+- **Let the light through the mesh:** *Object Properties > Visibility > Ray Visibility* → disable **Shadow** on the sun mesh. Optionally disable *Diffuse* / *Glossy* too, so only the Point Light illuminates the scene.
+- **Surface variation:** *Noise* or *Voronoi Texture* → *Color Ramp* (orange → yellow-white) → Emission Color, and lightly into Strength as well.
+- **Limb darkening:** *Layer Weight (Facing)* or *Fresnel* to mix a darker, more orange tone toward the edges.
+- **Dark World:** this keeps the reflections on brass/metal clean. If needed, add a very faint HDRI or a fill *Area Light* that isn't visible to the camera.
+
+#### 2. Glow in the Compositor
+
+##### 2.1 Create the compositing tree
+
+1. Go to the **Compositing** workspace.
+2. Click **New** in the node editor header. In Blender 5.x the compositor is a **node group**, so you get:
+   - **Group Input** → `Image` output = the rendered image.
+   - **Group Output** → `Image` input = the final result.
+   - (There's no more *Use Nodes* checkbox and no *Composite* node; *Render Layers* isn't added by default.)
+
+##### 2.2 Add the Glare node
+
+1. `Shift+A` > **Filter > Glare**. Drop it on the link between Group Input and Group Output, or wire it manually:
+   `Group Input · Image` → `Glare · Image` → `Group Output · Image`
+2. The node is added as **Streaks** by default. Change the type to **Bloom**.
+
+##### 2.3 Key Glare (Bloom) parameters
+
+| Parameter | What it does |
+|---|---|
+| **Glare Type** | *Bloom* = soft, wide glow (like the old EEVEE Bloom). *Fog Glow* = finer and more physical, but slower. |
+| **Quality** | Low / Medium / High. Use lower settings while tweaking. |
+| **Threshold** (Highlights) | Brightness above which pixels glow. Keep it ≥ 1 so only the sun glows and the metal doesn't. |
+| **Smoothness** | Softens the threshold cut-off. |
+| **Clamp** | Limits the maximum brightness of the highlights. |
+| **Strength** | Intensity of the halo. |
+| **Saturation** / **Tint** | Color of the glow (e.g. a warm orange tint). |
+| **Size** | Spread of the halo. |
+
+#### 3. Viewing the result
+
+##### 3.1 Final render (F12)
+
+- Rendering with **F12** passes the image through the compositor, so the result includes the glow.
+
+##### 3.2 Backdrop in the Compositing workspace
+
+- Add a **Viewer** node (`Shift+A > Output > Viewer`) fed from the Glare output, or `Ctrl+Shift+click` on the Glare node. Enable **Backdrop** in the header.
+- Backdrop navigation (mouse over the node editor):
+  - `V`: zoom out the backdrop.
+  - `Alt+V`: zoom in the backdrop.
+  - `Alt + MMB drag`: pan the backdrop.
+  - *View* menu → fit backdrop to the available space.
+- ⚠️ The backdrop shows the **last F12 render** only. Editing nodes re-composites that image, but **changing frames does NOT re-render**. It's not interactive.
+
+##### 3.3 Interactive: viewport compositor (recommended for tweaking)
+
+1. 3D Viewport → **Viewport Shading: Rendered (Cycles)**.
+2. Open the **Viewport Shading** dropdown → **Compositor: Camera** (only when looking through the camera, `Numpad 0`) or **Always**.
+3. The glow is now applied live in the viewport, and it updates when you scrub the timeline.
+
+Notes:
+
+- The viewport result may differ slightly from the final render (GPU algorithms). Trust F12 for the final look.
+- The glow flickers a bit while Cycles is still converging. That's normal.
+- If the viewport shows something unexpected, check the **Viewer** node: the viewport may display what reaches the Viewer instead of the Group Output. Connect the Viewer to the Glare output or disconnect it.
+- **Performance:** *Render Properties > Performance > Compositor > Device* → **GPU**.
+
+#### 4. Layout: compositor nodes + interactive viewport side by side
+
+##### Option A — In your usual workspace (fastest)
+
+1. Take an existing node editor area (e.g. the Shader Editor at the bottom).
+2. Change its editor type to **Compositor**. The **Scene Compositor** tree appears in the header.
+3. In the 3D Viewport: **Rendered** + **Compositor: Camera/Always**.
+4. Tweak nodes below, scrub the timeline, and watch the viewport update.
+
+##### Option B — In the Compositing workspace
+
+1. Right-click the border between areas → **Vertical Split** (or *View > Area > Vertical Split*).
+2. Set one half to **3D Viewport** (`Shift+F5`) → **Rendered** + **Compositor: Camera** → `Numpad 0`.
+3. Use the Dope Sheet/Timeline below to move through frames.
+
+###### Tip
+
+To save the layout, right-click the workspace tab → **Duplicate**, then rename it (e.g. "Compo Live").
 
 ## CAMERAS
 
