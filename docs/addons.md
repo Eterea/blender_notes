@@ -350,6 +350,8 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 [Shaders Plus - Caustics, Thin Film, Dispersion for Cycles & Eevee (v4)](https://superhivemarket.com/products/shadersplus) - Smouse - Shaders Plus v4 + Modules Bundle = *USD 35* - [Shaders Plus Docs](https://docs-shadersplus.crd.co/#docsmenu) - Allows you to achieve Real Time Caustics, Dispersion, and physically accurate Thin Film Interference Effects!
 
+[Selection Falloff](https://aaask.gumroad.com/l/nchqkk) - *USD 19* - Mesh editing operations controlled by configurable falloff fields. A very similar approach to the one available in the old Modo - [More info at ArtStation](https://www.artstation.com/artwork/rzzx1O) - 🔴
+
 [SIMPLE N-PANEL](https://chippwalters.gumroad.com/l/simple-n-panel) - *USD 10* - A new version for the free (and un-installed) [SIMPLE TABS](https://chippwalters.gumroad.com/l/simpletabs)
 
 ### Custom Nodes
@@ -1024,8 +1026,6 @@ Especially interesting by Johny Gizmo:
 [Resample Mesh](https://superhivemarket.com/products/resample-mesh) - *USD 25* - Allows you to reshape geometry by interpolating ( to create smoother transitions or reduce polygon count ) selected points. It also includes operators for smoothing, mesh optimization, and connecting edge loops.
 
 [Roads generator](https://superhivemarket.com/products/pathix) - *USD 15* - Place a point, extend another from it, move them, and the road updates instantly - INTERESTING MORE TO STUDY THE INTERSECTIONS TECH
-
-[Selection Falloff](https://aaask.gumroad.com/l/nchqkk) - *USD 19* - Mesh editing operations controlled by configurable falloff fields. A very similar approach to the one available in the old Modo - [More info at ArtStation](https://www.artstation.com/artwork/rzzx1O) - 🟢 🟢 🟢
 
 [Serpens 3 - Visual Scripting Addon Creator](https://joshuaknauber.gumroad.com/l/serpens-b3d) - *USD 14.40* - a node-based scripting addon for blender. It allows you to create real, installable python addons without touching a single line of code.
 
