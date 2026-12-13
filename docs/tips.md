@@ -3633,6 +3633,87 @@ A vintage-style glass bulb where the glowing filament stays visible and blooms n
   - Pros: the filament stays a camera ray (no clamping issues), and the support light stays invisible without changing its visibility settings.
   - Cons: no refraction at all, so it looks less realistic than `Glass BSDF`.
 
+### Remote-Controlling a World Environment Rotation Value
+
+Recipe for driving a World shader parameter (e.g. the Z rotation of an HDRI environment) from an external slider.
+
+#### Why the Geometry Nodes → Shader trick does NOT work for the World
+
+Between Geometry Nodes and object materials this works:
+
+- **Store Named Attribute** (Float, named e.g. `my_value`) in Geometry Nodes
+- **Attribute** node (Type: *Geometry*, Name: `my_value`) in the material's Shader Nodes
+
+It works because a *Geometry* attribute lives **on the mesh data** (points, edges, faces, corners). When a ray hits a surface, the shader reads and interpolates the attribute at the hit point.
+
+The World shader is evaluated **only when a ray hits nothing**. No surface means no attribute to read, so the Attribute node in *Geometry* mode returns `0`.
+
+The other Attribute modes don't help either:
+
+- **Object**: reads custom properties of the object being shaded. The World is not an object, so there is no object to read from.
+- **Instancer**: same problem. There is no instancer.
+
+Geometry Nodes also cannot write to Scene, World or View Layer custom properties, so there is no direct way to send a value from Geometry Nodes to the World.
+
+#### Option A: Attribute node in *View Layer* mode (no drivers)
+
+In *View Layer* mode, the Attribute node looks up the name in the custom properties of the **View Layer**, **Scene** and **World** data-blocks. This works in World shaders, in both Cycles and EEVEE.
+
+##### Steps
+
+1. Add a Float custom property to one of these data-blocks:
+   - *Scene Properties → Custom Properties*, or
+   - *World Properties → Custom Properties* (keeps it next to the World itself), or
+   - *View Layer Properties → Custom Properties* (allows a different value per view layer).
+2. Optionally set the property's **Subtype** to **Angle**. The slider then shows degrees but stores radians, which is what the Mapping node expects.
+3. In the World node tree, add an **Attribute** node:
+   - Type: **View Layer**
+   - Name: `env_rot_z` (the property name)
+4. Connect **Attribute → Fac** to **Combine XYZ → Z**.
+5. Connect **Combine XYZ → Vector** to **Mapping → Rotation**. The Mapping node feeds the Environment Texture's Vector input.
+
+##### Limitations
+
+- The property **must** live on the Scene, World or View Layer. Custom properties on objects (Empties, meshes…) are **not** visible to this lookup.
+- Geometry Nodes cannot read this property either. If the same slider must also control something inside a Geometry Nodes tree, that side still needs a driver.
+
+#### Option B: Custom property on an Empty → Driver → Value node (my choice)
+
+Best when all your "remote controls" are already gathered on one Empty in the scene.
+
+##### Steps
+
+1. Select the Empty and add a Float custom property in *Object Properties → Custom Properties*, e.g. `env_rot_z`. Set the Subtype to **Angle** if you want to work in degrees.
+2. Right-click the property → **Copy as New Driver**.
+3. In the World node tree, add a **Value** node.
+4. Right-click the Value node's field → **Paste Driver**.
+5. Connect **Value** to **Combine XYZ → Z**, then connect **Combine XYZ → Vector** to **Mapping → Rotation**.
+
+##### Notes
+
+- The driver reads the Empty's property through its data path (`["env_rot_z"]`). Renaming the property breaks the driver.
+- The Value node keeps the driven value visible inside the World tree, so it's easy to inspect or reuse in several places.
+- If drivers stop updating (e.g. after opening a file from an untrusted source), check that **Auto Run Python Scripts** is allowed. Simple single-property drivers normally don't need it.
+
+#### Option C: Driver straight into the Mapping node
+
+A variant of Option B that skips the Value and Combine XYZ nodes.
+
+1. Copy the Empty's property as a new driver (as above).
+2. In the World's **Mapping** node, right-click **Rotation Z** → **Paste Driver**.
+
+Fewer nodes, but the driven value is hidden inside the Mapping field instead of being visible as its own node.
+
+#### Quick comparison
+
+| Option | Where the slider lives | Drivers needed | Notes |
+|---|---|---|---|
+| A | Scene / World / View Layer | No | Cleanest. Not readable from Geometry Nodes. |
+| B | Any object (e.g. an Empty) | Yes (→ Value node) | Fits a central "control Empty" workflow. |
+| C | Any object (e.g. an Empty) | Yes (→ Mapping field) | Minimal nodes, less visible. |
+| GN Store Named Attribute | Geometry | n/a | **Does not work for the World**: no surface to read from. |
+
+
 ## CAMERAS
 
 ### Local Cameras
