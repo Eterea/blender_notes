@@ -3581,6 +3581,58 @@ Notes:
 
 To save the layout, right-click the workspace tab → **Duplicate**, then rename it (e.g. "Compo Live").
 
+### Realistic Vintage Light Bulb with Incandescent Filament (Cycles)
+
+#### Goal
+A vintage-style glass bulb where the glowing filament stays visible and blooms nicely through the glass, with subtle refraction at the edges and soft, warm lighting on the scene.
+
+#### Scene Components
+
+##### Filament
+- Modeled geometry (e.g. a spiral curve converted to mesh or with bevel).
+- Material: `Emission` shader, warm orange/amber color.
+- Strength: high (e.g. **400**). This is what drives the bloom.
+
+##### Bulb Glass
+- Thin shell: a sphere/bulb surface with a **Solidify** modifier (very small thickness), so it doesn't read as a solid glass ball.
+- Material: `Glass BSDF`, Roughness 0, IOR 1.5.
+  - Keep the color **white or near-white**. The tint multiplies on every wall the ray crosses (Solidify = 2 walls in front of the filament) and dims the filament, especially the blue channel.
+  - Keeping the real `Glass BSDF` (instead of a Transparent + Glossy mix) preserves the subtle edge refraction, which looks more realistic.
+- Object Properties › Visibility › Ray Visibility: **disable Shadow**, so the glass doesn't block light from the filament or the support light.
+
+##### Support Light
+- A `Point` light placed at the bulb's center to reinforce the scene lighting.
+- **Radius ≈ the bulb's radius**: gives soft, realistic shadows.
+- Object Properties › Visibility › Ray Visibility: **disable Transmission and Glossy**.
+  - Otherwise the light's radius shows up as a hard white sphere inside the glass (seen through transmission rays) and as white discs in reflections.
+
+#### Render Settings (Render Properties › Light Paths)
+
+##### Clamping
+- **Indirect Light: raise it to roughly the filament's emission strength** (e.g. **400**). The default is 10.
+  - Why: anything seen *through* `Glass BSDF` is an indirect (transmission) bounce. With the default clamp, an emission of 400 seen through the glass is cut down to 10, which kills the glow and the bloom.
+  - Avoid 0 (unlimited) unless needed: a finite high value keeps the look but still caps extreme fireflies.
+  - **If you raise the filament strength later, raise this value too.**
+
+##### Caustics
+- **Disable Reflective and Refractive caustics.** This removes the firefly-prone paths (diffuse → glass/metal → light) that unclamping would otherwise expose, without affecting what the camera sees through the glass.
+
+##### Filter Glossy
+- Keep at **~1.0** (default) to soften very bright indirect reflections.
+
+#### Post-Processing
+- Add **Bloom/Glare** in the compositor (Glare node). The bright filament values (now unclamped through the glass) provide the glow.
+
+#### Side Effects to Watch
+- Raising the indirect clamp can bring **more fireflies and noise**, especially with polished metals (brass, gold) near a strong emitter.
+- Check a test render **without the denoiser** in metal-heavy areas.
+- If fireflies appear: lower the clamp a bit, increase samples, or raise Filter Glossy slightly.
+
+#### Alternative (Not Used Here)
+- "Thin glass" shader: `Mix Shader` (Fac = `Layer Weight › Fresnel`) between `Transparent BSDF` and `Glossy BSDF`.
+  - Pros: the filament stays a camera ray (no clamping issues), and the support light stays invisible without changing its visibility settings.
+  - Cons: no refraction at all, so it looks less realistic than `Glass BSDF`.
+
 ## CAMERAS
 
 ### Local Cameras
