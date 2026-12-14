@@ -3788,9 +3788,9 @@ Enabling “Render Schematics” we can see the real relation between lenses and
 
 #### Achieving stronger depth of field blur with lens-sim
 
-Orthodox workflow
+>*NOTE, update December 2026,* doing the Orrery scene: it seems no more necesary to increase Global Scale when working on scenes using CM instead of Meteres. Maybe some enhancement has been done on this regards. Just in case, here is how to get a stronger depth of field.
 
-##### Core Principle
+##### Orthodox workflow. Core Principle
 
 Lens Sim is designed to preserve physically plausible lens behavior.
 
@@ -4575,6 +4575,34 @@ For pure interactive study in viewport Method 1 (Emission trick) is the fastest 
 
 For analysis + final export of that pass Method 3 (Shader AOVs) is the clean way.
 
+### Motion blur
+
+Just enable it at **Render > Motion Blur.** Leaving all by default does a pretty really job.
+
+#### It is worth segmenting for rendering with Motion Blur?
+
+##### QUESTION
+
+It is worth segmenting for rendering with MB just those timeline areas where objects or camera goes fast?
+
+##### ANSWER
+
+It’s not worth splitting the render just for that, because the impact of having Motion Blur enabled in “calm” frames is practically zero.
+
+**Cycles** doesn’t cast “extra rays” to simulate blur. Instead, it shifts the geometry according to the shutter time and “blends” those positions in the render.
+
+If an object doesn’t move between subframes, the result is identical to having Motion Blur disabled. In those cases, the extra render time is almost nothing.
+
+**Eevee** applies Motion Blur as a screen-space post-process. There’s no significant overhead when there’s little or no movement, because the shader doesn’t have to stretch pixels much.
+
+Here’s how you can **control Motion Blur per object** instead of globally for everything in the scene:
+
+Select your object. Go to Properties > Object Properties > Visibility > Motion Blur.
+
+If you disable it, that object will render without motion blur, even if global Motion Blur is enabled.
+
+This is useful if you have some static background geometry, or objects where the blur is negligible, so Blender doesn’t bother calculating them.
+
 ### Motion blur artifacts with animated Geometry Nodes
 
 Causes and Practical Solutions for things like the artifacts and glitches appearing on rendering my vines growing in Brocard animation.
@@ -4748,34 +4776,6 @@ To render Specific Frames > **Ctrl-Shift-F12** *(using* [Loom Add-on](https://gi
 Use Compositor Alpha Convert node to render “**Un-Premultiplied**” or **“Straight alphas”**
 
 [Alpha Convert Node - Blender 4.4 Manual](https://docs.blender.org/manual/en/latest/compositing/types/color/alpha_convert.html)
-
-### Motion blur
-
-Just enable it at **Render > Motion Blur.** Leaving all by default does a pretty really job.
-
-#### It is worth segmenting for rendering with Motion Blur?
-
-##### QUESTION
-
-It is worth segmenting for rendering with MB just those timeline areas where objects or camera goes fast?
-
-##### ANSWER
-
-It’s not worth splitting the render just for that, because the impact of having Motion Blur enabled in “calm” frames is practically zero.
-
-**Cycles** doesn’t cast “extra rays” to simulate blur. Instead, it shifts the geometry according to the shutter time and “blends” those positions in the render.
-
-If an object doesn’t move between subframes, the result is identical to having Motion Blur disabled. In those cases, the extra render time is almost nothing.
-
-**Eevee** applies Motion Blur as a screen-space post-process. There’s no significant overhead when there’s little or no movement, because the shader doesn’t have to stretch pixels much.
-
-Here’s how you can **control Motion Blur per object** instead of globally for everything in the scene:
-
-Select your object. Go to Properties > Object Properties > Visibility > Motion Blur.
-
-If you disable it, that object will render without motion blur, even if global Motion Blur is enabled.
-
-This is useful if you have some static background geometry, or objects where the blur is negligible, so Blender doesn’t bother calculating them.
 
 ### Convert Blender's linear output to logarithmic
 
