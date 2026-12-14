@@ -42,7 +42,7 @@ This is pre-installed in 5.x
 
 [Curve Tools](https://extensions.blender.org/add-ons/curve-tools) - [Curve Tools - Blender 4.1 Manual](https://docs.blender.org/manual/en/4.1//addons/add_curve/curve_tools.html) - Adds some functionality for bezier/nurbs curve/surface modeling
 
-[Data-Block Utilities](https://extensions.blender.org/add-ons/datablock-utils/) - Show users, merge duplicates, find similar, and more - Go to Properties ‣ Scene > **Similar & Duplicates** / **Data-Block Users** - 🟠
+[Data-Block Utilities](https://extensions.blender.org/add-ons/datablock-utils/) - Show users, merge duplicates, find similar, and more - Go to Properties ‣ Scene > **Similar & Duplicates** / **Data-Block Users**
 
 [EasyWeight](https://extensions.blender.org/add-ons/easyweight/) - improvements for weight painting - [Easy Weight Documentation](https://studio.blender.org/tools/addons/easy_weight)
 
@@ -94,7 +94,7 @@ This is pre-installed in 5.x
 
 [Orbiter](https://extensions.blender.org/add-ons/orbiter/) - Select an object and press play to start orbiting around it
 
-[Orient and Origin to Selected](https://extensions.blender.org/add-ons/orient-and-origin-to-selected/) - Quickly manipulate the object origin. Edit Mode -> Mesh -> Snap menu > **Origin to Selected**. Edit Mode -> Transform Orientations > Local > **Orient to Selected** - 🟠
+[Orient and Origin to Selected](https://extensions.blender.org/add-ons/orient-and-origin-to-selected/) - Quickly manipulate the object origin. Edit Mode -> Mesh -> Snap menu > **Origin to Selected**. Edit Mode -> Transform Orientations > Local > **Orient to Selected**
 
 [POPOTI Align Helper](https://extensions.blender.org/add-ons/popoti-align-helper/) - More friendly alignment based on perspective
 
@@ -112,13 +112,13 @@ This is pre-installed in 5.x
 
 [ShapeKeySwapper](https://extensions.blender.org/add-ons/shape-key-swapper-extension/) - swap vertex positions between the 0 and 1 values of the active shape key with a single click
 
-[Show Object/Data Users in Viewport](https://extensions.blender.org/add-ons/show-object-data-users-in-viewport/) - Display the number of users for the selected object in the viewport, right next to its name - *FIXED BUG: text size was extremely small on a retina screen. I have droped a note to author with fix. Waiting for answer - Backup in 1P2D folder* - 🟠
+[Show Object/Data Users in Viewport](https://extensions.blender.org/add-ons/show-object-data-users-in-viewport/) - Display the number of users for the selected object in the viewport, right next to its name - *FIXED BUG: text size was extremely small on a retina screen. I have droped a note to author with fix. Waiting for answer - Backup in 1P2D folder*
 
 [Simple Renaming](https://extensions.blender.org/add-ons/simple-renaming-panel/) - To batch rename objects and data in Blender quickly - [Overview - Documentation](https://weisl.github.io/renaming_overview/)
 
 [Simplify Curves+](https://extensions.blender.org/add-ons/simplify-curves-plus/) - To simplify curves, both in the 3D viewport and also
 
-[Synchronize Workspaces](https://extensions.blender.org/add-ons/synchronize-workspaces) - Synchronize 3D views between workspaces - 🟠
+[Synchronize Workspaces](https://extensions.blender.org/add-ons/synchronize-workspaces) - Synchronize 3D views between workspaces
 
 [Tree Clipper](https://extensions.blender.org/add-ons/tree-clipper/) - exporting and importing Blender node trees as JSON- Here is a [REPOSITORY](https://tree-clipper.com/) with some samples (Use the dedicated TAB at N panel)
 
@@ -256,7 +256,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 2. **Delete** the kekit directory in your **Extensions** dir manually. (Find your path [HERE](https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html))
 3. **Do** extract the new zip-file manually. Completely replace the deleted dir. (Do **not** just overwrite!)
 
-#### Lens Sim - 🟠
+#### Lens Sim
 
 [Lens Sim](https://blendermarket.com/products/lens-sim/) - By Håvard Dalen - Discont from USD 40 to *USD 28* (BlackFriday Offer) - To simulate camera lenses based on real-world optical data
 
@@ -357,15 +357,15 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 ### Custom Nodes
 #### Paid Custom Nodes
 
-[Higgsas Blender Geometry Nodes Groups Toolset Pack](https://higgsas.gumroad.com/l/wrusot) - *USD 10* - [Manual Documentation](https://higgsas-geo-nodes-manual.readthedocs.io/en/latest/) - (Higgsas) Geometry Nodes Groups Blender 3.3/4.4 - Tutorials, Tips and Tricks at [Blender Artists Community.](https://blenderartists.org/t/higgsas-geometry-nodes-groups-blender-3-3-4-4/1351737) - 🟠
+[Higgsas Blender Geometry Nodes Groups Toolset Pack](https://higgsas.gumroad.com/l/wrusot) - *USD 10* - [Manual Documentation](https://higgsas-geo-nodes-manual.readthedocs.io/en/latest/) - (Higgsas) Geometry Nodes Groups Blender 3.3/4.4 - Tutorials, Tips and Tricks at [Blender Artists Community.](https://blenderartists.org/t/higgsas-geometry-nodes-groups-blender-3-3-4-4/1351737)
 
-[Geometry Nodes Building Blocks Toolkit](https://shmueldisrl.gumroad.com/l/pxpdx?layout=profile) - *USD 10* - By Shmuel Israel - Functionality you wouldn't get with only the built-in nodes. They will cover most basic node types to create most average node structures one step above the default - 🟠
+[Geometry Nodes Building Blocks Toolkit](https://shmueldisrl.gumroad.com/l/pxpdx?layout=profile) - *USD 10* - By Shmuel Israel - Functionality you wouldn't get with only the built-in nodes. They will cover most basic node types to create most average node structures one step above the default
 
 [PatternMaker](https://blendermarket.com/products/patternmaker/) *USD 10* - “Almost” like having Substance Designer inside Blender - [Docs](https://blendermarket.com/products/patternmaker/docs)
 
 [Numeric Attribute Visualizer in Geometry Nodes](https://ilirbeqiri.gumroad.com/l/xxjuix) - Ilir Beqiri - *USD 5* - **Purchased (not installed, stored)**
 
-[A3D Procedural Generation Toolkit for Blender Geometry Nodes](https://ashlee3dee.gumroad.com/l/A3D_ProcgenToolkit) - *USD 10* - By [Ashlee](https://x.com/ashlee3dee) - [Node Reference & Documentation](https://ashlee3dee.github.io/a3d_procgen_toolkit/) - 🔴
+[A3D Procedural Generation Toolkit for Blender Geometry Nodes](https://ashlee3dee.gumroad.com/l/A3D_ProcgenToolkit) - *USD 10* - By [Ashlee](https://x.com/ashlee3dee) - [Node Reference & Documentation](https://ashlee3dee.github.io/a3d_procgen_toolkit/)
 #### Free Custom Nodes
 
 [b3dsdf](https://github.com/williamchange/b3dsdf/releases) - Toolkit of SDFs/vector utility nodes made by Celestialmaze - [GitHub](https://github.com/williamchange/b3dsdf) - [Wiki Examples](https://github.com/williamchange/b3dsdf/wiki/Examples) - Install as any add-on (not using Asset Browser System)
@@ -380,7 +380,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 [Blenderesse](https://blenderesse.gumroad.com/) - Procedural generators and other interesting stuff - *FREE* - **Purchased (not installed, just stored)**
 
-[Easy Photorealism, a Free Blender Compositing NodeGoup](https://selman0.gumroad.com/l/EasyPhotorealism) - *FREE* - 🔴
+[Easy Photorealism, a Free Blender Compositing NodeGoup](https://selman0.gumroad.com/l/EasyPhotorealism) - *FREE*
 
 [Easing Functions - celestialmaze's](https://ko-fi.com/s/da82a98966) - *FREE* - *[ WIN Update with new Mix Basics + Full ]*
 

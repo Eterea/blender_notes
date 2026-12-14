@@ -3910,6 +3910,24 @@ NOTE: I think that recent version can handle and solve this problem - *To invest
 
 ## PREVIEWS & RENDER
 
+### Render Specific Frames
+
+To render Specific Frames > **Ctrl-Shift-F12** *(using* [Loom Add-on](https://github.com/p2or/blender-loom)*) → Look add-on preferences*
+
+### Render “Un-Premultiplied” or “Straight alphas”
+
+Use Compositor Alpha Convert node to render “**Un-Premultiplied**” or **“Straight alphas”**
+
+[Alpha Convert Node - Blender 4.4 Manual](https://docs.blender.org/manual/en/latest/compositing/types/color/alpha_convert.html)
+
+### Convert Blender's linear output to logarithmic
+
+Roberto's tip
+
+Save the EXRs in ACEScg / Linear Rec.709 and then do a simple transformation in Davinci.
+
+Transform to ACES (which is the industry standard) and in DaVinci tell it that what goes in is ACES and that you want to see it in sRGB.
+
 ### Read metadata en renders
 
 **To read all Metadata included on a rendered image**, use **XnViewMO** free app. It shows all PNG text chunks, not just the standard EXIF/XMP
@@ -4766,24 +4784,6 @@ If you ever want to revisit this properly, the exact culprit node is always one 
 - Resampling driven by an animated value
 
 But for now, your very small noise in factor animation fix is 100% reasonable and production-safe.
-
-### Render Specific Frames
-
-To render Specific Frames > **Ctrl-Shift-F12** *(using* [Loom Add-on](https://github.com/p2or/blender-loom)*) → Look add-on preferences*
-
-### Render “Un-Premultiplied” or “Straight alphas”
-
-Use Compositor Alpha Convert node to render “**Un-Premultiplied**” or **“Straight alphas”**
-
-[Alpha Convert Node - Blender 4.4 Manual](https://docs.blender.org/manual/en/latest/compositing/types/color/alpha_convert.html)
-
-### Convert Blender's linear output to logarithmic
-
-Roberto's tip
-
-Save the EXRs in ACEScg / Linear Rec.709 and then do a simple transformation in Davinci.
-
-Transform to ACES (which is the industry standard) and in DaVinci tell it that what goes in is ACES and that you want to see it in sRGB.
 
 ### Loading Render Kernels message at rendering
 
