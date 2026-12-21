@@ -469,7 +469,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 - Redo my *ETR Super Sweep* to simplify and modernize. And maybe split into various simpler nodes, sharing common Node Groups.
 
-- Revise and make more robust my *Thickness* nodes.
+- Revise, unify and make more robust my *Thickness* nodes, maybe separating Flat Thickness from Surface Thickness . Look also to *Radial Array* & *ETR Circular Array*.
 
 - Create *custom icons* for all.
 

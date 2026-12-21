@@ -442,6 +442,8 @@ And much more interesting topics…
 
 [Gizmos // Blender 4.3 Tutorial](https://www.youtube.com/watch?v=iG8py8ggHB0) - How to create our own “better primitives” with the new **gizmos** and GN-Tools in Blender 4.3
 
+[GN-Recommendations · GitHub](https://github.com/vilarinhostudio/gn-recommendations) - A curated list of essential Geometry Nodes tutorials, focusing on resources to improve the understanding and workflow, rather than just showcasing cool effects.
+
 [Handy use of dot product](https://x.com/spaghetmen0t/status/1944787208709280198?s=12)
 
 [Hexagonal Sci Fi Shield with Hit Effects | Blender Geometry Nodes Tutorial](https://www.youtube.com/watch?v=1znotkH7y78) - Recommended for [this work](https://x.com/ryanlykos/status/1992744835858755864?s=12) by Ryan Lykos
