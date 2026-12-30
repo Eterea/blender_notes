@@ -96,7 +96,7 @@ This is pre-installed in 5.x
 
 [Orient and Origin to Selected](https://extensions.blender.org/add-ons/orient-and-origin-to-selected/) - Quickly manipulate the object origin. Edit Mode -> Mesh -> Snap menu > **Origin to Selected**. Edit Mode -> Transform Orientations > Local > **Orient to Selected**
 
-[POPOTI Align Helper](https://extensions.blender.org/add-ons/popoti-align-helper/) - More friendly alignment based on perspective
+[POPOTI Align Helper](https://extensions.blender.org/add-ons/popoti-align-helper/) - More friendly align & distribute based on perspective
 
 [Ramp Generator](https://extensions.blender.org/add-ons/ramp-generator/) - Select a ColorRamp and generate colors in the Shader, Geometry, Compositor & Texture Node Editors in one click
 
@@ -372,7 +372,7 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 [IL Object Array](https://imperfectlink.gumroad.com/l/ILObjectArray) - *FREE* - You can array object or collection via Radial Array, Array Between, Array On Curve or Array On Grid
 
-[Utility Nodegroup Pack](https://quackers.gumroad.com/l/idwqx) - *FREE* - By Quackers - Collection of various helper nodegroups - *ATTENTION: not all node groups are marked as assets. Open .blend files to study* - And also: not all are installed. More available ONLY for 5.0
+[Utility Nodegroup Pack](https://quackers.gumroad.com/l/idwqx) - *FREE* - By Quackers - Collection of various helper nodegroups - *ATTENTION: not all node groups are marked as assets. Open .blend files to study* - And also: not all are installed - 🟠
 
 [Blespace](https://blespace1.gumroad.com/) - *FREE* - GN Bevel, GN Vertex Bevel, Fix Normals, GN Mirror, GN Array, GN Remesh… and more
 
@@ -644,6 +644,8 @@ Custom Notes and Frame Tools - [Time Range Notes](https://www.youtube.com/watch?
 [Measure and Scale](https://extensions.blender.org/add-ons/measure-and-scale/) - Measure between any two vertices and uniformly scale the entire object to match that measurement
 
 [Mesh Analysis Overlay](https://extensions.blender.org/approval-queue/mesh-analysis-overlay/) - Triangles, quads, n-gons, etc. of different color - Similar to Analyze Mesh and Check Toolbox (already installed). Maybe smarter, simpler & stronger?
+
+[MMGpy - Mesh Remeshing](https://extensions.blender.org/add-ons/mmgpy/) - Brings adaptive surface remeshing to Blender, powered by the open-source [MMG library](https://www.mmgtools.org/), the same remesher used in academic and industrial finite-element workflows.
 
 [Mio3 Copy Weight](https://extensions.blender.org/add-ons/mio3-copy-weight/) - Copy weights across different objects (not possible by default). It copies the weight of the last selected vertex to other selected vertices
 

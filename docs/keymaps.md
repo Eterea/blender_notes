@@ -20,15 +20,17 @@ Compiled and shared by [Cristóbal Vila](https://etereaestudios.com/resources/bl
 
 **Lights** > MatCaps > *Install*
 
-**Themes** > Node Editor > Grid - change color from #282828 to #*383838*
+**Themes** > Node Editor > Grid - change color from `#282828` to `#383838`
 
-**Themes** > Node Editor > Node Backdrop - change alpha from 1.0 to *0.94* (to see wires behind nodes)
+**Themes** > Node Editor > Node Backdrop - change alpha from `1.0` to `0.94` (to see wires behind nodes)
 
-**Themes** > 3D Viewport > Face Angle Text - change color from #0000CC to #1AFF00 (to change color for Indices from Blue to Green)
+**Themes** > 3D Viewport > Face Angle Text - change color from `#0000CC` to `#1AFF00` (to change color for Indices from Blue to Green)
 
-**Themes** > 3D Viewport > Face Orientation Front - change color from #0000FF00 to #0000FFB3 (to return back blue tint at front normals)
+**Themes** > 3D Viewport > Face Orientation Front - change color from `#0000FF00` to `#0000FFB3` (to return back blue tint at front normals)
 
-**Themes** > 3D Viewport > View Overlay - change color from Black to *White* - Leave *Black on PC*
+**Themes** > 3D Viewport > View Overlay - change color from `Black` to `White` - Leave `Black` on PC
+
+**Themes** > Node Editor > Theme Space > Window Background - change color from `#1A1A1A` to `#252525` - 🔴
 
 **Navigation** > Orbit & Pan > *Orbit Around Selection ON / Depth ON*
 
