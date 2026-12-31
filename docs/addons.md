@@ -340,6 +340,8 @@ To update ([steps](https://ke-code.xyz/scripts/wiki.html)) - To avoid potential 
 
 [Delta Quad](https://kushiro.gumroad.com/l/delta-quad?layout=profile) - *USD 10* - A topology tool for slicing a big Ngon face into smaller quads.
 
+[Sigma Quad](https://kushiro.gumroad.com/l/sigma-quad?layout=profile) - *USD 6* (with a special 40% discount) - Remesh selected faces and keeping the original shape
+
 [Round Inset](https://kushiro.gumroad.com/l/hoamb?layout=profile) - *USD 8* - For Inset face with 100% original round corners.
 
 #### Various creators - Paid
@@ -990,6 +992,8 @@ Especially interesting by Johny Gizmo:
 [MatPlus](https://superhivemarket.com/products/matplus) - *USD 75* - MatPlus turns Blender’s material editor into a layer-based painting tool, inspired by workflows from Substance Painter, ArmorPaint and Mari
 
 [Mesh Check GPU Edition](https://pistiwique.gumroad.com/l/mesh_check_BGL_edition) - *2 eur* - Similar to [Analyze Mesh](https://mark-kingsnorth.gumroad.com/l/analyze-mesh) and *Check Toolbox* (already installed). Maybe smarter, simpler & stronger?
+
+[MeshRoll](https://manimesh001.gumroad.com/l/MeshRoll) - *USD 5* - Stop rebuilding your mesh just to change the number of segments. Too many segments on a fender? Too few on a wheel arch? Fix it in seconds
 
 [Modo-Me, Modo Action Centers, Smart Center and Axis Management](https://blendermarket.com/products/modo-me-modo-action-centers-in-blender) *USD 13* (I don't know if it's worth it…)
 

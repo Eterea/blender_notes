@@ -732,6 +732,8 @@ Using the new PORTAL node (in 4.2) - [Not just duplicate the scene, ray portal c
 
 ## SHADING, LIGHTS & RENDER
 
+[1 hour of space shaders](https://x.com/XorDev/status/2138068905298125125) - An animation, in X, with 1 hour of interesting shaders mimicking deep space, by Xor. With the code. Interesting to mimic this behavior with Blender Shading Nodes
+
 [3 Point Lighting, Inverse Square Falloff, Gamma Correction, Filmic and More!](https://www.youtube.com/watch?v=Bgm0Atx2YJ4)
 
 [3 Tips for better renderings in Blender 3.4](https://www.youtube.com/watch?v=Dpg0fcqIKhg)
